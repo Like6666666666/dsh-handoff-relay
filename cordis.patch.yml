@@ -1,0 +1,10 @@
+# dsh-handoff-relay bundle layer: insert the plugin once.
+# User-specific settings belong in the profile's own patch layer, e.g.
+#
+# - id: dsh-handoff-relay
+#   config:
+#     defaultTarget: cursor
+#     briefBudget: 8000
+- insert:
+    - id: dsh-handoff-relay
+      name: 'dsh-handoff-relay'

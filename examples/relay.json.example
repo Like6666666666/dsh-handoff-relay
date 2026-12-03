@@ -1,0 +1,239 @@
+{
+  "schema": "dsh.handoff-relay/1",
+  "project": {
+    "name": "notes-app",
+    "root": "/Users/you/projects/notes-app",
+    "createdAt": "2026-02-20T08:00:00.000Z"
+  },
+  "createdAt": "2026-02-20T08:00:00.000Z",
+  "updatedAt": "2026-03-02T10:00:00.000Z",
+  "sequence": 2,
+  "goal": "给笔记应用加协作编辑，先把离线冲突处理做对",
+  "phase": "handoff",
+  "state": {
+    "progress": [
+      {
+        "id": "p1",
+        "state": "done",
+        "text": "CRDT 库选型 + 压测对比（Yjs vs Automerge）",
+        "evidence": "bench/ crdt-compare.md，Yjs 快 3.2 倍",
+        "at": "2026-03-02T09:30:00.000Z",
+        "by": "dsh:deepseek-v4"
+      },
+      {
+        "id": "p2",
+        "state": "done",
+        "text": "编辑器接入 Yjs，本地双人同步跑通",
+        "evidence": "npm test -- sync 全绿",
+        "at": "2026-03-02T09:30:00.000Z",
+        "by": "dsh:deepseek-v4"
+      },
+      {
+        "id": "p3",
+        "state": "doing",
+        "text": "断网 10 分钟后重连的合并策略",
+        "evidence": "",
+        "at": "2026-03-02T09:30:00.000Z",
+        "by": "dsh:deepseek-v4"
+      },
+      {
+        "id": "p4",
+        "state": "todo",
+        "text": "冲突提示 UI",
+        "evidence": "",
+        "at": "2026-03-02T09:30:00.000Z",
+        "by": "dsh:deepseek-v4"
+      },
+      {
+        "id": "p5",
+        "state": "todo",
+        "text": "历史版本回滚",
+        "evidence": "",
+        "at": "2026-03-02T09:30:00.000Z",
+        "by": "dsh:deepseek-v4"
+      },
+      {
+        "id": "p6",
+        "state": "blocked",
+        "text": "需要产品确认：冲突无法自动合并时是否阻塞编辑",
+        "evidence": "",
+        "at": "2026-03-02T09:30:00.000Z",
+        "by": "dsh:deepseek-v4"
+      },
+      {
+        "id": "p7",
+        "state": "done",
+        "text": "断网重连骨架",
+        "evidence": "",
+        "at": "2026-03-02T10:00:00.000Z",
+        "by": "dsh:deepseek-v4"
+      }
+    ],
+    "decisions": [
+      {
+        "id": "d1",
+        "title": "选中 Yjs",
+        "decision": "Yjs 比 Automerge 快 3.2 倍",
+        "why": "笔记是长文档，合并性能优先",
+        "alternatives": "Automerge（离线更稳）",
+        "consequences": "Yjs 的 awareness 需要自己包一层",
+        "at": "2026-03-02T09:30:00.000Z",
+        "by": "dsh:deepseek-v4"
+      }
+    ],
+    "ideas": [
+      {
+        "id": "i1",
+        "kind": "idea",
+        "text": "离线队列用 IndexedDB 而不是 localStorage",
+        "priority": "P1",
+        "status": "open",
+        "source": "",
+        "at": "2026-03-02T09:30:00.000Z",
+        "by": "dsh:deepseek-v4"
+      },
+      {
+        "id": "i2",
+        "kind": "idea",
+        "text": "给冲突加埋点，统计真实发生率",
+        "priority": "P2",
+        "status": "open",
+        "source": "",
+        "at": "2026-03-02T09:30:00.000Z",
+        "by": "dsh:deepseek-v4"
+      },
+      {
+        "id": "i3",
+        "kind": "risk",
+        "text": "Yjs 的 gc 默认关闭，长会话内存会涨",
+        "priority": "P0",
+        "status": "open",
+        "source": "",
+        "at": "2026-03-02T09:30:00.000Z",
+        "by": "dsh:deepseek-v4"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "text": "多人同时编辑同一段落时，UI 是实时高亮还是只提示数量？",
+        "owner": "next-ai",
+        "status": "open",
+        "at": "2026-03-02T09:30:00.000Z",
+        "by": "dsh:deepseek-v4"
+      }
+    ],
+    "next": [
+      {
+        "id": "n1",
+        "text": "断网重连合并策略 + 用例",
+        "acceptance": "断网 10 分钟后重连不丢改动，且同一段落冲突可回滚",
+        "priority": "P0",
+        "status": "open",
+        "at": "2026-03-02T09:30:00.000Z",
+        "by": "dsh:deepseek-v4"
+      },
+      {
+        "id": "n2",
+        "text": "冲突提示 UI 原型",
+        "acceptance": "设计稿走查通过，空态/单冲突/多冲突三态齐全",
+        "priority": "P1",
+        "status": "open",
+        "at": "2026-03-02T09:30:00.000Z",
+        "by": "dsh:deepseek-v4"
+      }
+    ],
+    "constraints": [
+      "不要升级 prosemirror 到 1.9：和 Yjs 绑定层不兼容",
+      "所有写操作必须经过 store.js，方便回放"
+    ],
+    "files": [
+      {
+        "path": "src/crdt/ydoc.js",
+        "why": "Yjs 文档封装与持久化"
+      },
+      {
+        "path": "src/store.js",
+        "why": "所有写操作入口"
+      },
+      {
+        "path": "bench/ crdt-compare.md",
+        "why": "选型压测记录"
+      }
+    ],
+    "commands": {
+      "install": "pnpm install",
+      "test": "pnpm test",
+      "build": "pnpm build",
+      "run": "pnpm dev"
+    },
+    "deps": [],
+    "handoffNote": "Yjs 的 gc 关掉是有意为之，别顺手打开；断网重连的合并策略做到一半，先看 src/crdt/reconnect.js 的 TODO。"
+  },
+  "snapshots": [
+    {
+      "id": "cp-1",
+      "seq": 1,
+      "at": "2026-03-02T09:30:00.000Z",
+      "by": "dsh:deepseek-v4",
+      "title": "离线冲突第一版",
+      "phase": "implementing",
+      "git": null,
+      "summary": {
+        "phase": "implementing",
+        "goal": "给笔记应用加协作编辑，先把离线冲突处理做对",
+        "sequence": 0,
+        "done": 2,
+        "doing": 1,
+        "todo": 2,
+        "blocked": 1,
+        "decisions": 1,
+        "ideas": 3,
+        "questions": 1,
+        "next": 2,
+        "files": 3,
+        "updatedAt": "2026-02-20T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "cp-2",
+      "seq": 2,
+      "at": "2026-03-02T10:00:00.000Z",
+      "by": "dsh:deepseek-v4",
+      "title": "交接给 Cursor",
+      "phase": "handoff",
+      "git": null,
+      "summary": {
+        "phase": "handoff",
+        "goal": "给笔记应用加协作编辑，先把离线冲突处理做对",
+        "sequence": 1,
+        "done": 3,
+        "doing": 1,
+        "todo": 2,
+        "blocked": 1,
+        "decisions": 1,
+        "ideas": 3,
+        "questions": 1,
+        "next": 2,
+        "files": 3,
+        "updatedAt": "2026-03-02T09:30:00.000Z"
+      }
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-03-02T09:30:00.000Z",
+      "action": "capture",
+      "by": "dsh:deepseek-v4",
+      "note": "cp-1 离线冲突第一版"
+    },
+    {
+      "at": "2026-03-02T10:00:00.000Z",
+      "action": "capture",
+      "by": "dsh:deepseek-v4",
+      "note": "cp-2 交接给 Cursor"
+    }
+  ],
+  "lastExport": null,
+  "lastImport": null
+}

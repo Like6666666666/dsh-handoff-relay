@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="dsh-handoff-relay">
+  <defs>
+    <linearGradient id="relay-bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3b3ff0"/>
+      <stop offset="0.55" stop-color="#2f8bff"/>
+      <stop offset="1" stop-color="#18d2c4"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#relay-bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.4"/>
+
+  <!-- 左侧 AI 工具（终端） -->
+  <g fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 22h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V25a3 3 0 0 1 3-3Z" stroke-opacity="0.92"/>
+    <path d="M17.5 29.5l3 2.6-3 2.6" stroke-opacity="0.92"/>
+    <path d="M23.5 35.6h5" stroke-opacity="0.92"/>
+  </g>
+
+  <!-- 右侧 AI 工具（对话气泡） -->
+  <g fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 24h9.5a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-3.2l-4.3 4v-4h-2a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3Z" stroke-opacity="0.92"/>
+    <path d="M42.5 30.5h6M42.5 34.5h4" stroke-opacity="0.92"/>
+  </g>
+
+  <!-- 接力棒：进度从左边传到右边 -->
+  <path d="M25 32h14" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 0" stroke-opacity="0.55"/>
+  <circle cx="32" cy="32" r="3.4" fill="#ffffff"/>
+  <path d="M37.4 27.6 41 32l-3.6 4.4" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.9"/>
+</svg>
