@@ -16,6 +16,7 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "update.js",
     "lib",
     "relay.mjs",
     "skills",
