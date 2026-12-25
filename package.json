@@ -25,7 +25,8 @@
     "cordis.patch.yml",
     "examples",
     "外部AI进度抢救单.md",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
@@ -60,5 +61,13 @@
         "0.2.0-rc.2": "compatible"
       }
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Like6666666666/dsh-handoff-relay.git"
+  },
+  "homepage": "https://github.com/Like6666666666/dsh-handoff-relay#readme",
+  "bugs": {
+    "url": "https://github.com/Like6666666666/dsh-handoff-relay/issues"
   }
 }
